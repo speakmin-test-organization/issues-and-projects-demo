@@ -36,6 +36,8 @@ BASELINE_FILE = Path(__file__).with_name("baseline.json")
 EXEMPT_PATHS = (".github/demo/", ".github/workflows/reset-demo.yml")
 NATIVE_TYPES = {"SINGLE_SELECT", "ITERATION", "NUMBER", "TEXT", "DATE"}
 OPEN_STATUSES = {"Draft", "Backlog", "Todo", "In progress", "In review"}
+# A rehearsal creates a handful of things. More than this means the baseline is probably wrong, so stop.
+MAX_DELETIONS = 10
 
 
 # ----------------------------------------------------------------------------- GitHub API
@@ -430,9 +432,9 @@ class Run:
             return None
         try:
             result = fn() if fn else None
-        except ApiError as e:
+        except Exception as e:  # one bad action must not stop the rest of the reset
             self.log.append((self.section, text, "skipped" if soft else "failed"))
-            self.say(f"{'SKIP' if soft else 'FAIL'}  {text}\n        {e}")
+            self.say(f"{'SKIP' if soft else 'FAIL'}  {text}\n        {type(e).__name__}: {e}")
             return False
         self.log.append((self.section, text, "done"))
         self.say(f"DONE  {text}")
@@ -596,7 +598,8 @@ def sec_issues(run, base, live):
         i = live["issues"].get(str(n))
         if i is None:
             run.act(f"issue #{bn} “{clip(b['title'])}” no longer exists (deleted or converted to a discussion); "
-                    "create a replacement with the same content", lambda b=b: recreate_issue(run, b, live))
+                    "create a replacement with the same content (then pin it and add it to the project)",
+                    lambda b=b: recreate_issue(run, b, live))
             run.todo(f"Issue #{bn} “{clip(b['title'])}” was gone, so the reset "
                      + ("created a replacement with a new number." if run.apply else "would create a replacement with a new number.")
                      + " The old number cannot come back (converting to a discussion is one-way).")
@@ -699,8 +702,10 @@ def create_branch(run, base, live):
             raise ApiError("no issue to link")
         gql("""mutation($i:ID!,$o:GitObjectID!,$n:String!,$r:ID!){createLinkedBranch(input:{issueId:$i,oid:$o,name:$n,repositoryId:$r}){
                linkedBranch{id}}}""", i=issue["_node_id"], o=po["head_sha"], n=po["branch"], r=live["_repo_id"])
-    except ApiError:
+    except ApiError as e:
         rest("POST", f"/repos/{FULL}/git/refs", {"ref": f"refs/heads/{po['branch']}", "sha": po["head_sha"]})
+        run.todo(f"Branch {po['branch']} was recreated but could not be linked to issue #{run.L(po['issue'])} "
+                 f"(Development sidebar): {str(e)[:120]}")
 
 
 def sec_payoff(run, base, live):
@@ -767,12 +772,15 @@ def sec_payoff(run, base, live):
                 "mutation($p:ID!){markPullRequestReadyForReview(input:{pullRequestId:$p}){pullRequest{id}}}", p=current["_node_id"]))
         if synced:
             run.say(f"PR #{n} is open, ready for review, and unchanged.")
-    keep = run.payoff["number"] if run.payoff else None
-    for kind, coll in (("PR", live["pull_requests"]), ("issue", live["issues"])):
-        for n, x in coll.items():
-            if PAYOFF_LABEL in x.get("labels", []) and int(n) != keep and int(n) not in run.gone:
-                run.act(f"remove the {PAYOFF_LABEL} label from {kind} #{n} (it is no longer the current demo PR)",
-                        lambda n=n: rest("DELETE", f"/repos/{FULL}/issues/{n}/labels/{PAYOFF_LABEL}", ok=(404,)), soft=True)
+    if run.apply and run.payoff is None:
+        run.say(f"Leaving {PAYOFF_LABEL} labels alone: the current demo PR could not be established.")
+    else:
+        keep = run.payoff["number"] if run.payoff else None
+        for kind, coll in (("PR", live["pull_requests"]), ("issue", live["issues"])):
+            for n, x in coll.items():
+                if PAYOFF_LABEL in x.get("labels", []) and int(n) != keep and int(n) not in run.gone:
+                    run.act(f"remove the {PAYOFF_LABEL} label from {kind} #{n} (it is no longer the current demo PR)",
+                            lambda n=n: rest("DELETE", f"/repos/{FULL}/issues/{n}/labels/{PAYOFF_LABEL}", ok=(404,)), soft=True)
     for n, b in base["pull_requests"].items():  # other baseline PRs the reset cannot rebuild
         if int(n) == po["number"]:
             continue
@@ -796,6 +804,8 @@ def sec_pins(run, base, live):
         i = live["issues"].get(str(n))
         if i:
             run.act(f"pin #{n}", lambda i=i: gql("mutation($i:ID!){pinIssue(input:{issueId:$i}){issue{number}}}", i=i["_node_id"]))
+        elif not run.apply:
+            run.say(f"#{n} will be pinned again once the replacement issue exists.")
 
 
 def sec_discussions(run, base, live):
@@ -815,9 +825,15 @@ def sec_discussions(run, base, live):
 def value_input(field, value):
     t = field["type"]
     if t == "SINGLE_SELECT":
-        return {"singleSelectOptionId": next(o["_id"] for o in field["options"] if o["name"] == value)}
+        opt = next((o["_id"] for o in field["options"] if o["name"] == value), None)
+        if opt is None:
+            raise ApiError(f"the field “{field['name']}” has no option “{value}” any more")
+        return {"singleSelectOptionId": opt}
     if t == "ITERATION":
-        return {"iterationId": next(i["_id"] for i in field["iterations"] if i["title"] == value)}
+        it = next((i["_id"] for i in field["iterations"] if i["title"] == value), None)
+        if it is None:
+            raise ApiError(f"the field “{field['name']}” has no iteration “{value}” any more")
+        return {"iterationId": it}
     if t == "NUMBER":
         return {"number": float(value)}
     if t == "DATE":
@@ -844,7 +860,9 @@ def sec_project(run, base, live):
     pid = P["_id"]
     quiet_ok = True
 
-    diffs = [k for k in ("title", "short_description", "readme", "public") if P[k] != BP[k]]
+    # GitHub ignores an empty README/description in updates, so only compare those when the baseline has text.
+    diffs = [k for k in ("title", "short_description", "readme", "public")
+             if P[k] != BP[k] and (BP[k] or k in ("title", "public"))]
     if diffs:
         quiet_ok = False
         run.act("restore project " + ", ".join(diffs), lambda: gql(
@@ -913,6 +931,10 @@ def sec_project(run, base, live):
         else:
             have[("draft", it["title"])] = it
 
+    extra_items = [k for k in have if k not in expected and not (k[0] == "issue" and k[1] in run.gone)]
+    if len(extra_items) > 2 * MAX_DELETIONS:
+        raise SystemExit(f"Refusing to remove {len(extra_items)} project items in one reset (limit {2 * MAX_DELETIONS}). "
+                         "That looks like a wrong baseline, not a rehearsal.")
     for k, it in have.items():
         if k in expected or (k[0] == "issue" and k[1] in run.gone):
             continue
@@ -998,6 +1020,11 @@ def sec_project(run, base, live):
 def run_sections(run, base, live):
     run.touched = set()
     run.payoff = None
+    known = {int(n) for n in base["issues"]} | {int(n) for n in base["pull_requests"]} | set(run.nmap.values())
+    extras = [n for n in live["issues"] if int(n) not in known and int(n) not in run.gone]
+    if len(extras) > MAX_DELETIONS:  # checked first so a wrong baseline stops the run before anything is changed
+        raise SystemExit(f"Refusing to delete {len(extras)} issues in one reset (limit {MAX_DELETIONS}). "
+                         "That looks like a wrong baseline, not a rehearsal. Nothing was changed.")
     for sec in (sec_main, sec_labels, sec_milestones, sec_issues, sec_payoff, sec_new_items, sec_pins, sec_discussions,
                 sec_project, sec_status):
         sec(run, base, live)
@@ -1021,7 +1048,7 @@ def summary_markdown(run, args, base, shift, remaining, error=None):
         for sec, text, status in rows:
             lines.append(f"| {sec} | {text.replace('|', '&#124;')} | {status} |")
         lines.append("")
-    else:
+    elif not error:
         lines += ["Everything already matches the baseline; nothing to change.", ""]
     if remaining:
         lines += ["### Still different after the reset", ""] + [f"- {t}" for _, t, _ in remaining] + [""]
@@ -1045,16 +1072,20 @@ def do_reset(args):
     print(f"Baseline captured {base['captured_at']} (anchor date {base['anchor_date']}).")
     print(("APPLYING changes" if args.apply else "DRY RUN: nothing will be changed") +
           (f"; dates move by {shift:+d} days" if shift else "; dates stay as captured"))
-    if args.live_file:
-        if args.apply:
-            raise SystemExit("--live-file is for dry runs only")
-        live = json.loads(Path(args.live_file).read_text(encoding="utf-8"))
-    else:
-        live = collect(expected)
     run = Run(args.apply)
     error = None
     remaining = []
     try:
+        if args.live_file:
+            if args.apply:
+                raise SystemExit("--live-file is for dry runs only")
+            live = json.loads(Path(args.live_file).read_text(encoding="utf-8"))
+        else:
+            try:
+                live = collect(expected)
+            except ApiError as e:
+                raise SystemExit(f"Could not read the repository or project: {e}\n"
+                                 "Check that DEMO_TOKEN has the permissions listed in the README ('Resetting the demo').")
         run_sections(run, expected, live)
         if run.apply and run.changed:
             print("\nWaiting for GitHub to settle, then checking again …")
@@ -1067,15 +1098,21 @@ def do_reset(args):
             remaining = check.planned
             for m in check.manual:
                 run.todo(m)
-    except (ApiError, SystemExit) as e:  # keep the summary useful even when something unexpected breaks
-        error = str(e)
+    except (Exception, SystemExit) as e:  # keep the summary useful even when something unexpected breaks
+        error = str(e) or type(e).__name__
+        if not isinstance(e, (ApiError, SystemExit)):
+            import traceback
+            traceback.print_exc()
         print(f"\nERROR: {error}", file=sys.stderr)
     print("\n" + "=" * 60)
+    if error:
+        print(f"The reset stopped early: {error}")
     if not run.log:
-        print("Nothing to change: the repo and project already match the baseline.")
+        if not error:
+            print("Nothing to change: the repo and project already match the baseline.")
     else:
-        verb = "would change" if not run.apply else "changed"
-        print(f"{len(run.log)} change(s) {verb}" + (f"; {len(run.failed)} failed" if run.failed else "") + ".")
+        print(f"{len(run.log)} change(s) " + ("planned (dry run)" if not run.apply else "made")
+              + (f"; {len(run.failed)} failed" if run.failed else "") + ".")
     if run.payoff and run.payoff.get("url"):
         print(f"Demo pull request: {run.payoff['url']}")
     if remaining:
