@@ -1,0 +1,70 @@
+name: Reset demo
+
+# Puts the repo and the Brewline Roadmap project (org project #4) back to the saved baseline
+# (tag demo-baseline + .github/demo/baseline.json). Manual only; see "Resetting the demo" in the README.
+
+run-name: Reset demo (${{ inputs.dry_run && 'dry run' || 'for real' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (only print what would change)
+        type: boolean
+        default: true
+      confirm:
+        description: Type RESET to run for real (not needed for a dry run)
+        type: string
+        required: false
+      demo_date:
+        description: "Optional, YYYY-MM-DD: shift sprints, milestones and issue dates so this day looks like today"
+        type: string
+        required: false
+
+# Everything that changes things uses DEMO_TOKEN; the job's own token only reads this repo.
+permissions:
+  contents: read
+
+concurrency:
+  group: reset-demo
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+      CONFIRM: ${{ inputs.confirm }}
+      DEMO_DATE: ${{ inputs.demo_date }}
+      GH_TOKEN: ${{ secrets.DEMO_TOKEN }}
+    steps:
+      - name: Check inputs and token
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Run this workflow from the main branch. It uses DEMO_TOKEN, so other branches are refused."
+            exit 1
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The DEMO_TOKEN secret is missing. See 'Resetting the demo' in the README."
+            exit 1
+          fi
+          if [ "$DRY_RUN" != "true" ] && [ "$CONFIRM" != "RESET" ]; then
+            echo "::error::To run for real, type RESET in the confirm box. Otherwise tick 'dry run'."
+            exit 1
+          fi
+          if [ -n "$DEMO_DATE" ] && ! [[ "$DEMO_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::demo_date must look like 2027-01-20."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Reset the demo
+        run: |
+          args=()
+          if [ "$DRY_RUN" != "true" ]; then args+=(--apply); fi
+          if [ -n "$DEMO_DATE" ]; then args+=(--demo-date "$DEMO_DATE"); fi
+          python3 .github/demo/reset.py reset "${args[@]}"

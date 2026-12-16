@@ -62,6 +62,25 @@ python -m pytest
 `brewline/` contains `menu.py`, `cart.py`, `loyalty.py` and (on a draft PR) `promo.py`. Some bugs in the issue tracker
 are real: try `Cart().receipt()` to reproduce [#26](../../issues/26).
 
+## 🔁 Resetting the demo
+
+The **Reset demo** workflow (Actions → *Reset demo* → *Run workflow*) puts the repo and the project back to the saved
+baseline, so you can rehearse again and again:
+
+- `main` gets one new commit that restores the files from the [`demo-baseline`](../../tags) tag (no history rewrite).
+- The loyalty pull request is recreated (branch `8-earn-loyalty-points`, same title and body, "Closes #8", ready for review) and labeled `demo-payoff`.
+- Everything in [`.github/demo/baseline.json`](.github/demo/baseline.json) is restored: issue state, status, fields, labels, relations, pins and every project item's field values.
+- Whatever the demo created is deleted: new issues and sub-issues, Copilot's pull request, extra project items, status updates and discussions.
+- Optional `demo_date` shifts sprints, milestones and issue dates so that day looks like "today".
+
+Run it as a **dry run** first (the default): it only prints, and lists in the job summary, what would change. To run it for real, untick *dry run* and type `RESET`.
+
+**One-time setup:** create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) owned by `speakmin-test-organization`, limited to this repository, with **Contents**, **Issues**, **Pull requests** and **Workflows**: read and write, plus organization **Projects**: read and write (optionally **Discussions**: read and write). Save it as the repository secret `DEMO_TOKEN`. `GITHUB_TOKEN` cannot be used: it cannot edit organization projects, and pull requests it opens do not trigger CI.
+
+**After you change the demo on purpose** (new issue, new project field, new sample code): run `python .github/demo/reset.py snapshot` with your own `gh` login, commit `baseline.json`, then move the tag with `git tag -f demo-baseline HEAD && git push -f origin demo-baseline`. The reset never rolls back `.github/demo/` or `reset-demo.yml`.
+
+Still by hand: turn project built-in workflows back **off** (the API cannot toggle them), and anything the job summary lists under *Still needs doing by hand*.
+
 ## 🤝 Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how issues, labels and pull requests are used here.

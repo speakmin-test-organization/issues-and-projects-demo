@@ -1,0 +1,1627 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-16T16:16:58+00:00",
+  "anchor_date": "2026-12-16",
+  "repo": "speakmin-test-organization/issues-and-projects-demo",
+  "payoff": {
+    "number": 35,
+    "title": "Earn loyalty points on every order",
+    "body": "## What does this PR do?\n\nAdds `points_for_order()` and a `LoyaltyAccount.earn()` helper: customers earn **10 points per dollar**, rounded down.\n\nPart of the **Loyalty & rewards** epic (#7).\n\n## Linked issues\n\nCloses #8\n\n## Checklist\n\n- [x] Tests added or updated\n- [ ] Docs updated (if behavior changed)\n- [x] I've added this PR to the **Brewline Roadmap** project\n\n> [!NOTE]\n> Points are not yet shown on the order confirmation screen. That's tracked in the unchecked criterion on #8.\n",
+    "draft": false,
+    "base": "main",
+    "labels": [
+      "area: loyalty",
+      "demo-payoff",
+      "enhancement"
+    ],
+    "assignees": [
+      "speakmin"
+    ],
+    "milestone": "v0.2 - Loyalty & Promotions",
+    "branch": "8-earn-loyalty-points",
+    "head_sha": "298ce61063576db0559108fcd6472ea0cbae1994",
+    "issue": 8,
+    "label": {
+      "name": "demo-payoff",
+      "color": "d93f0b",
+      "description": "The PR you merge live in the demo (recreated by the Reset demo workflow)"
+    }
+  },
+  "issue_field_defs": {
+    "Effort": {
+      "id": 23526372,
+      "data_type": "single_select"
+    },
+    "Priority": {
+      "id": 23526369,
+      "data_type": "single_select"
+    },
+    "Start date": {
+      "id": 23526370,
+      "data_type": "date"
+    },
+    "Target date": {
+      "id": 23526371,
+      "data_type": "date"
+    }
+  },
+  "milestones": [
+    {
+      "title": "v0.1 - Ordering MVP",
+      "description": "First usable version: browse, cart, checkout.",
+      "due_on": "2026-11-20T00:00:00Z",
+      "state": "closed"
+    },
+    {
+      "title": "v0.2 - Loyalty & Promotions",
+      "description": "Reward repeat customers and run promotions.",
+      "due_on": "2027-01-31T00:00:00Z",
+      "state": "open"
+    },
+    {
+      "title": "v1.0 - Public launch",
+      "description": "Everything needed to go live in the app stores.",
+      "due_on": "2027-03-31T00:00:00Z",
+      "state": "open"
+    }
+  ],
+  "issues": {
+    "1": {
+      "number": 1,
+      "title": "Epic: Ordering MVP",
+      "body": "## Goal\nLet a customer **browse the menu, build a cart and check out**, so the shop can take its first mobile orders.\n\n```mermaid\nflowchart LR\n  A[Browse menu] --> B[Add to cart] --> C[Checkout] --> D[Order confirmed]\n```\n\n## Definition of done\n- [x] Customers can browse the menu by category (#2)\n- [x] Cart supports add and remove (#3)\n- [x] CI runs on every pull request (#4)\n- [x] Totals and tax are correct (#5)\n- [x] The ordering flow is documented (#6)\n\n> [!NOTE]\n> This epic shipped in **v0.1**. Each bullet above is also a *sub-issue*, so progress rolls up automatically.\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Epic",
+      "labels": [
+        "area: cart"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "High",
+        "Priority": "High",
+        "Start date": "2026-11-02",
+        "Target date": "2026-11-20"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "2": {
+      "number": 2,
+      "title": "Feature: Browse the menu by category",
+      "body": "As a customer I want to filter the menu by **hot**, **iced** and **bakery** so I can find my order quickly.\n\n### Acceptance criteria\n- [x] `list_menu()` returns every item\n- [x] `list_menu(\"iced\")` returns only iced drinks\n- [x] Unknown SKUs raise a clear error\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Feature",
+      "labels": [
+        "area: menu",
+        "enhancement"
+      ],
+      "assignees": [],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "High",
+        "Start date": "2026-11-02",
+        "Target date": "2026-11-06"
+      },
+      "parent": 1,
+      "blocked_by": [],
+      "comments": [
+        7770237212
+      ]
+    },
+    "3": {
+      "number": 3,
+      "title": "Feature: Add and remove items from the cart",
+      "body": "As a customer I want a cart where I can add and remove drinks and see my total.\n\n### Acceptance criteria\n- [ ] Add one or more of an item\n- [ ] Remove one or more of an item (never below zero)\n- [ ] Subtotal, tax and total are available in cents\n\n> [!TIP]\n> This issue is closed automatically when the linked pull request merges, because the PR description says `Closes #3`.\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Feature",
+      "labels": [
+        "area: cart",
+        "enhancement"
+      ],
+      "assignees": [],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "High",
+        "Start date": "2026-11-09",
+        "Target date": "2026-11-13"
+      },
+      "parent": 1,
+      "blocked_by": [],
+      "comments": []
+    },
+    "4": {
+      "number": 4,
+      "title": "Task: Set up CI with pytest",
+      "body": "Run the test suite on every push and pull request across two Python versions.\n\n- [x] GitHub Actions workflow\n- [x] Matrix: Python 3.10 and 3.12\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Task",
+      "labels": [
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Medium",
+        "Start date": "2026-11-02",
+        "Target date": "2026-11-04"
+      },
+      "parent": 1,
+      "blocked_by": [],
+      "comments": [
+        7770240236
+      ]
+    },
+    "5": {
+      "number": 5,
+      "title": "Bug: Order total is off by one cent on some carts",
+      "body": "A customer noticed their receipt total was **1¢ lower** than the in-app total.\n\n| Cart | Subtotal | Expected tax (8.25%) | Actual tax |\n| ---- | -------- | -------------------- | ---------- |\n| Espresso + Latte | $7.25 | $0.60 | $0.59 |\n\n<details>\n<summary>Suspected cause</summary>\n\n`Cart.tax_cents()` converts with `int()`, which **truncates** instead of rounding to the nearest cent.\n\n```python\nreturn int(self.subtotal_cents() * TAX_RATE)\n```\n\n</details>\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Bug",
+      "labels": [
+        "area: cart",
+        "bug",
+        "customer-reported"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "High",
+        "Start date": "2026-11-16",
+        "Target date": "2026-11-18"
+      },
+      "parent": 1,
+      "blocked_by": [],
+      "comments": [
+        7770242025
+      ]
+    },
+    "6": {
+      "number": 6,
+      "title": "Docs: Document the ordering flow",
+      "body": "Add a short walkthrough of browse → cart → checkout to the README.\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Task",
+      "labels": [
+        "documentation"
+      ],
+      "assignees": [],
+      "milestone": "v0.1 - Ordering MVP",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Low",
+        "Start date": "2026-11-16",
+        "Target date": "2026-11-19"
+      },
+      "parent": 1,
+      "blocked_by": [],
+      "comments": []
+    },
+    "7": {
+      "number": 7,
+      "title": "Epic: Loyalty & rewards",
+      "body": "## Goal\nReward repeat customers with **points** they can redeem for free drinks. Target: 25% more repeat visits within 60 days of launch.\n\n```mermaid\nsequenceDiagram\n  participant C as Customer\n  participant A as App\n  participant L as Loyalty ledger\n  C->>A: Place order\n  A->>L: Earn points (10 per $1)\n  C->>A: Redeem reward\n  A->>L: Spend points\n  L-->>A: New balance\n```\n\n## Scope\n| In scope | Out of scope |\n| -------- | ------------ |\n| Earning points | Partner programs |\n| Rewards catalog and redemption | Gift cards |\n| Tier badges | Paid memberships |\n\n> [!IMPORTANT]\n> Redemption (#11) is **blocked** until the rewards catalog (#10) ships and the refund bug (#13) is fixed.\n\ncc @speakmin\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Todo",
+      "type": "Epic",
+      "labels": [
+        "area: loyalty"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "High",
+        "Priority": "High",
+        "Start date": "2026-12-07",
+        "Target date": "2027-01-29"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "8": {
+      "number": 8,
+      "title": "Feature: Earn loyalty points on every order",
+      "body": "Customers earn **10 points per dollar** spent, rounded down.\n\n### Acceptance criteria\n- [x] `points_for_order(total_cents)` implemented\n- [x] `LoyaltyAccount.earn()` updates the balance\n- [ ] Points show on the order confirmation screen\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "In review",
+      "type": "Feature",
+      "labels": [
+        "area: loyalty",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "High",
+        "Start date": "2026-12-14",
+        "Target date": "2026-12-23"
+      },
+      "parent": 7,
+      "blocked_by": [],
+      "comments": [
+        7770246923
+      ]
+    },
+    "9": {
+      "number": 9,
+      "title": "Task: Create the points ledger table migration",
+      "body": "Add a `points_ledger` table (append-only) so balances can be audited.\n\n- [x] Migration script\n- [x] Rollback script\n- [x] Reviewed by data team\n",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "Done",
+      "type": "Task",
+      "labels": [
+        "area: loyalty",
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "High",
+        "Start date": "2026-11-30",
+        "Target date": "2026-12-04"
+      },
+      "parent": 7,
+      "blocked_by": [],
+      "comments": []
+    },
+    "10": {
+      "number": 10,
+      "title": "Feature: Rewards catalog",
+      "body": "Define the list of rewards customers can spend points on (free drip coffee, free pastry, size upgrade…).\n\n- [x] Data model\n- [ ] Admin screen to edit rewards\n- [ ] Public API endpoint\n\n**Blocks** #11.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Todo",
+      "type": "Feature",
+      "labels": [
+        "area: loyalty",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "High",
+        "Priority": "Medium",
+        "Start date": "2026-12-14",
+        "Target date": "2026-12-31"
+      },
+      "parent": 7,
+      "blocked_by": [],
+      "comments": []
+    },
+    "11": {
+      "number": 11,
+      "title": "Feature: Redeem points at checkout",
+      "body": "Let a customer apply a reward to their cart at checkout.\n\n> [!WARNING]\n> Do not start until the rewards catalog (#10) exists **and** the refund double-counting bug (#13) is fixed, otherwise we could grant points twice.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Feature",
+      "labels": [
+        "area: loyalty",
+        "blocked",
+        "enhancement"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "High",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-15"
+      },
+      "parent": 7,
+      "blocked_by": [
+        10,
+        13
+      ],
+      "comments": []
+    },
+    "12": {
+      "number": 12,
+      "title": "Feature: Loyalty tier badges (Bronze, Silver, Gold)",
+      "body": "Show a badge on the profile screen based on lifetime points.\n\n| Tier | Lifetime points |\n| ---- | --------------- |\n| Bronze | 0 |\n| Silver | 1,000 |\n| Gold | 5,000 |\n\nDesigns are in the team Figma. **Help wanted!**\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Feature",
+      "labels": [
+        "area: loyalty",
+        "enhancement",
+        "help wanted",
+        "ux"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Low",
+        "Start date": "2027-01-18",
+        "Target date": "2027-01-29"
+      },
+      "parent": 7,
+      "blocked_by": [],
+      "comments": []
+    },
+    "13": {
+      "number": 13,
+      "title": "Bug: Points are double-counted when an order is refunded",
+      "body": "Two customers reported their balance went **up** after a refund.\n\n### Steps to reproduce\n1. Place a $10.00 order (earns 100 points)\n2. Refund the order\n3. Check the balance\n\n| | Points |\n| - | ------ |\n| Expected | 0 |\n| Actual | 200 |\n\n<details>\n<summary>Logs</summary>\n\n```text\n2026-12-10T14:02:11Z ledger.earn order=1042 points=100\n2026-12-10T14:09:47Z ledger.earn order=1042 points=100   # refund handler re-ran earn()\n```\n\n</details>\n\nRelated to the ledger work in #9. Marked **Urgent** because it affects real balances.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Todo",
+      "type": "Bug",
+      "labels": [
+        "area: loyalty",
+        "bug",
+        "customer-reported"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Urgent",
+        "Start date": "2026-12-14",
+        "Target date": "2026-12-18"
+      },
+      "parent": 7,
+      "blocked_by": [],
+      "comments": [
+        7770254854,
+        7770255233,
+        7770387088
+      ]
+    },
+    "14": {
+      "number": 14,
+      "title": "Epic: Promotions engine",
+      "body": "## Goal\nLet marketing run promotions such as **promo codes** and **BOGO** offers without a deploy.\n\n- [ ] Promo codes at checkout (#15)\n- [ ] BOGO offers (#16)\n- [ ] Rules schema (#17)\n\n> [!NOTE]\n> Sub-issues can be reordered by drag and drop on the parent issue, so the order above is the order we plan to build them.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Epic",
+      "labels": [
+        "area: promotions"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "High",
+        "Priority": "Medium",
+        "Start date": "2027-01-04",
+        "Target date": "2027-02-12"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "15": {
+      "number": 15,
+      "title": "Feature: Promo codes at checkout",
+      "body": "Customers can enter a code like `WELCOME10` and get a discount on their subtotal.\n\n- [x] Percentage discounts\n- [ ] Fixed-amount discounts\n- [ ] Stacking rules (see #17)\n- [ ] Expiry dates\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "In progress",
+      "type": "Feature",
+      "labels": [
+        "area: promotions",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Medium",
+        "Start date": "2026-12-14",
+        "Target date": "2027-01-08"
+      },
+      "parent": 14,
+      "blocked_by": [],
+      "comments": []
+    },
+    "16": {
+      "number": 16,
+      "title": "Feature: Buy-one-get-one (BOGO) offers",
+      "body": "Buy any drink, get a pastry free. Needs promo codes (#15) and the rules schema (#17) first.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Feature",
+      "labels": [
+        "area: promotions",
+        "blocked",
+        "enhancement"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Low",
+        "Start date": "2027-01-18",
+        "Target date": "2027-02-05"
+      },
+      "parent": 14,
+      "blocked_by": [
+        15,
+        17
+      ],
+      "comments": []
+    },
+    "17": {
+      "number": 17,
+      "title": "Task: Define the promo rules schema",
+      "body": "Write down the JSON schema marketing will use to describe promotions.\n\n- [ ] Percentage and fixed-amount discounts\n- [ ] Eligibility (categories, SKUs, minimum spend)\n- [ ] Stacking and priority rules\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: promotions"
+      ],
+      "assignees": [],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Medium",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-15"
+      },
+      "parent": 14,
+      "blocked_by": [],
+      "comments": []
+    },
+    "18": {
+      "number": 18,
+      "title": "Epic: Launch readiness",
+      "body": "Everything required to ship **v1.0** to the app stores.\n\nIncludes performance, accessibility, security and store assets. Sub-issues here go **two levels deep** (see #21).\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Epic",
+      "labels": [
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "High",
+        "Priority": "Medium",
+        "Start date": "2027-02-01",
+        "Target date": "2027-03-31"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "19": {
+      "number": 19,
+      "title": "Task: Load test the ordering API",
+      "body": "Target: 200 orders/minute with p95 latency under 400 ms.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Medium",
+        "Start date": "2027-02-08",
+        "Target date": "2027-02-19"
+      },
+      "parent": 18,
+      "blocked_by": [],
+      "comments": []
+    },
+    "20": {
+      "number": 20,
+      "title": "Feature: Apple Pay and Google Pay",
+      "body": "Accept wallet payments at checkout. Needs a spike on provider choice first (see the draft item in the project).\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Feature",
+      "labels": [
+        "area: payments",
+        "enhancement"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "High",
+        "Priority": "High",
+        "Start date": "2027-02-15",
+        "Target date": "2027-03-12"
+      },
+      "parent": 18,
+      "blocked_by": [],
+      "comments": []
+    },
+    "21": {
+      "number": 21,
+      "title": "Task: Accessibility audit (WCAG 2.2 AA)",
+      "body": "Umbrella task for the accessibility audit. Sub-issues track the individual passes:\n\n- [ ] #22 Color contrast\n- [ ] #23 Screen reader\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform",
+        "ux"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Medium",
+        "Start date": "2027-02-01",
+        "Target date": "2027-02-26"
+      },
+      "parent": 18,
+      "blocked_by": [],
+      "comments": []
+    },
+    "22": {
+      "number": 22,
+      "title": "Task: Audit color contrast on menu screens",
+      "body": "Check every text and icon color against WCAG 2.2 AA (4.5:1).\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform",
+        "ux"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Medium",
+        "Start date": "2027-02-01",
+        "Target date": "2027-02-10"
+      },
+      "parent": 21,
+      "blocked_by": [],
+      "comments": []
+    },
+    "23": {
+      "number": 23,
+      "title": "Task: Screen-reader pass on checkout",
+      "body": "Walk the checkout flow with VoiceOver and TalkBack and file issues for anything unlabeled.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform",
+        "ux"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Medium",
+        "Start date": "2027-02-11",
+        "Target date": "2027-02-19"
+      },
+      "parent": 21,
+      "blocked_by": [],
+      "comments": []
+    },
+    "24": {
+      "number": 24,
+      "title": "Task: Security review and dependency audit",
+      "body": "Threat-model the payment flow and run a dependency audit before launch.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "High",
+        "Start date": "2027-03-01",
+        "Target date": "2027-03-12"
+      },
+      "parent": 18,
+      "blocked_by": [],
+      "comments": []
+    },
+    "25": {
+      "number": 25,
+      "title": "Task: Prepare app store listing assets",
+      "body": "Screenshots, description, keywords, privacy labels.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform"
+      ],
+      "assignees": [],
+      "milestone": "v1.0 - Public launch",
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Low",
+        "Start date": "2027-03-15",
+        "Target date": "2027-03-26"
+      },
+      "parent": 18,
+      "blocked_by": [],
+      "comments": []
+    },
+    "26": {
+      "number": 26,
+      "title": "Bug: App crashes when checking out with an empty cart",
+      "body": "Tapping **Checkout** with nothing in the cart throws an unhandled exception.\n\n```text\nTraceback (most recent call last):\n  File \"brewline/cart.py\", line 49, in receipt\n    \"avg_item_cents\": self.total_cents() // count,\nZeroDivisionError: integer division or modulo by zero\n```\n\nSeen by three customers this week. #30 was filed as a duplicate of this one.",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Bug",
+      "labels": [
+        "area: cart",
+        "bug",
+        "customer-reported",
+        "needs-triage"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {
+        "Effort": "Low",
+        "Priority": "High",
+        "Target date": "2026-12-23"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "27": {
+      "number": 27,
+      "title": "Bug: Menu prices render with 3 decimals for iced drinks",
+      "body": "Iced drinks show `$4.750` instead of `$4.75` on the menu screen. Hot drinks look fine.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Bug",
+      "labels": [
+        "area: menu",
+        "bug",
+        "needs-triage"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Medium",
+        "Target date": "2026-12-30"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "28": {
+      "number": 28,
+      "title": "Feature: Add oat milk and other dairy-free options",
+      "body": "A great **first contribution**!\n\n1. Add a few dairy-free items to `MENU` in `brewline/menu.py`\n2. Add a test in `tests/test_menu.py`\n3. Open a PR that says `Closes #28`\n\nPing us in the comments if you get stuck. 💬\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Feature",
+      "labels": [
+        "area: menu",
+        "enhancement",
+        "good first issue",
+        "help wanted"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {
+        "Effort": "Low",
+        "Priority": "Low",
+        "Target date": "2027-01-08"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "29": {
+      "number": 29,
+      "title": "Question: How should we handle multiple store locations?",
+      "body": "Franchisees want to use Brewline for several shops. Should menus and prices be **per location**, or global with local overrides?\n\nThis is an open-ended discussion rather than a unit of work, a good candidate to **convert to a Discussion**.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": null,
+      "labels": [
+        "question"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {},
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    },
+    "30": {
+      "number": 30,
+      "title": "Bug: Crash when the cart is emptied before checkout",
+      "body": "Removing the last item and then tapping Checkout crashes the app.\n",
+      "state": "closed",
+      "state_reason": "duplicate",
+      "status": "Duplicate",
+      "type": "Bug",
+      "labels": [
+        "area: cart",
+        "bug",
+        "duplicate"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {},
+      "parent": null,
+      "blocked_by": [],
+      "comments": [
+        7770277734
+      ]
+    },
+    "31": {
+      "number": 31,
+      "title": "Feature: Dark mode",
+      "body": "Add a dark theme to the app.\n",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "status": "Not planned",
+      "type": "Feature",
+      "labels": [
+        "enhancement",
+        "ux"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {},
+      "parent": null,
+      "blocked_by": [],
+      "comments": [
+        7770278840
+      ]
+    },
+    "32": {
+      "number": 32,
+      "title": "Chore: Upgrade runtime to Python 3.13",
+      "body": "Python 3.10 reaches end of life in 2026-10. Bump the CI matrix and `requires-python`.\n",
+      "state": "open",
+      "state_reason": null,
+      "status": "Backlog",
+      "type": "Task",
+      "labels": [
+        "area: platform",
+        "tech-debt"
+      ],
+      "assignees": [],
+      "milestone": null,
+      "fields": {
+        "Effort": "Medium",
+        "Priority": "Low"
+      },
+      "parent": null,
+      "blocked_by": [],
+      "comments": []
+    }
+  },
+  "pull_requests": {
+    "33": {
+      "number": 33,
+      "title": "Add shopping cart",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "3-add-and-remove-items-from-cart",
+      "head_sha": "dac5c4370930cdc447194834a57706eb387cb058",
+      "head_repo": "speakmin-test-organization/issues-and-projects-demo",
+      "base": "main",
+      "author": "speakmin",
+      "labels": [
+        "area: cart",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.1 - Ordering MVP",
+      "comments": []
+    },
+    "34": {
+      "number": 34,
+      "title": "Fix tax rounding so totals are never off by a cent",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "5-fix-tax-rounding",
+      "head_sha": "acbba798e53a89392a5ab686086928a94805fdf4",
+      "head_repo": "speakmin-test-organization/issues-and-projects-demo",
+      "base": "main",
+      "author": "speakmin",
+      "labels": [
+        "area: cart",
+        "bug"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.1 - Ordering MVP",
+      "comments": []
+    },
+    "35": {
+      "number": 35,
+      "title": "Earn loyalty points on every order",
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "head": "8-earn-loyalty-points",
+      "head_sha": "298ce61063576db0559108fcd6472ea0cbae1994",
+      "head_repo": "speakmin-test-organization/issues-and-projects-demo",
+      "base": "main",
+      "author": "speakmin",
+      "labels": [
+        "area: loyalty",
+        "demo-payoff",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "comments": [
+        7770386627
+      ]
+    },
+    "36": {
+      "number": 36,
+      "title": "WIP: Promo codes at checkout",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "head": "15-promo-codes",
+      "head_sha": "6e29c87f97cee520b6b8fdd97e7ce614e09e483c",
+      "head_repo": "speakmin-test-organization/issues-and-projects-demo",
+      "base": "main",
+      "author": "speakmin",
+      "labels": [
+        "area: promotions",
+        "enhancement"
+      ],
+      "assignees": [
+        "speakmin"
+      ],
+      "milestone": "v0.2 - Loyalty & Promotions",
+      "comments": []
+    }
+  },
+  "pinned": [
+    7,
+    28,
+    29
+  ],
+  "discussions": [
+    {
+      "number": 38,
+      "title": "👋 Welcome to the Brewline demo"
+    }
+  ],
+  "project": {
+    "owner": "speakmin-test-organization",
+    "number": 4,
+    "title": "Brewline Roadmap",
+    "short_description": "Planning hub for the Brewline demo: roadmap, sprints, triage and bugs.",
+    "readme": "# ☕ Brewline Roadmap\n\nThis project is the **planning hub** for the [Brewline demo repository](https://github.com/speakmin-test-organization/issues-and-projects-demo).\nIt exists to show what GitHub Projects can do on top of GitHub Issues.\n\n## Views\n\n| View | Layout | What it shows |\n| ---- | ------ | ------------- |\n| 🗂️ All items | Table | Everything, unfiltered |\n| 📥 Triage | Table | New work that has not been prioritized yet |\n| 📋 Backlog | Table, grouped by Area | Everything that is not done, sorted by priority |\n| 🏃 Sprint board | Board | The *current* iteration, by Status |\n| 🗺️ Roadmap | Roadmap | Start and target dates on a timeline |\n| 🌳 Hierarchy | Table, grouped by Parent issue | Epics and sub-issues with progress |\n| 🐛 Bugs | Table, grouped by Status | Only issues of type **Bug** |\n| 🚧 Blocked | Table | Issues labeled `blocked` |\n| 🔀 Pull requests | Table | PRs, reviewers and linked issues |\n| 👤 My items | Table | Things assigned to *you* |\n| 📊 By sprint | Table, grouped by Sprint | Story-point totals per iteration |\n\n## Fields\n\n- **Status**: Triage → Backlog → Ready → In progress → In review → Done\n- **Sprint**: iteration field (2-week sprints, with a holiday *break*)\n- **Area**, **Points**, **Notes**, **Review by**: single select, number, text and date fields\n- **Priority**, **Effort**, **Start date**, **Target date**: *issue fields* defined once for the whole organization\n- **Parent issue** and **Sub-issues progress**: built in, powered by sub-issues\n\n## How we work\n\n1. New issues are auto-added and land in **Triage**.\n2. Triage sets Priority, Effort and Area, and moves the item to **Backlog** or **Ready**.\n3. Planned work gets a **Sprint**. The board shows the current sprint.\n4. Pull requests move items to **In review** and **Done** automatically.\n",
+    "public": false,
+    "native_fields": [
+      "Status",
+      "Sprint",
+      "Area",
+      "Points",
+      "Notes",
+      "Review by"
+    ],
+    "fields": [
+      {
+        "name": "Title",
+        "type": "TITLE"
+      },
+      {
+        "name": "Assignees",
+        "type": "ASSIGNEES"
+      },
+      {
+        "name": "Status",
+        "type": "SINGLE_SELECT",
+        "options": [
+          {
+            "name": "Triage"
+          },
+          {
+            "name": "Backlog"
+          },
+          {
+            "name": "Ready"
+          },
+          {
+            "name": "In progress"
+          },
+          {
+            "name": "In review"
+          },
+          {
+            "name": "Done"
+          }
+        ]
+      },
+      {
+        "name": "Labels",
+        "type": "LABELS"
+      },
+      {
+        "name": "Linked pull requests",
+        "type": "LINKED_PULL_REQUESTS"
+      },
+      {
+        "name": "Milestone",
+        "type": "MILESTONE"
+      },
+      {
+        "name": "Repository",
+        "type": "REPOSITORY"
+      },
+      {
+        "name": "Reviewers",
+        "type": "REVIEWERS"
+      },
+      {
+        "name": "Parent issue",
+        "type": "PARENT_ISSUE"
+      },
+      {
+        "name": "Sub-issues progress",
+        "type": "SUB_ISSUES_PROGRESS"
+      },
+      {
+        "name": "Created",
+        "type": "CREATED"
+      },
+      {
+        "name": "Updated",
+        "type": "UPDATED"
+      },
+      {
+        "name": "Closed",
+        "type": "CLOSED"
+      },
+      {
+        "name": "Sprint",
+        "type": "ITERATION",
+        "duration": 14,
+        "iterations": [
+          {
+            "title": "Sprint 22",
+            "start_date": "2026-11-02",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 23",
+            "start_date": "2026-11-16",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 24",
+            "start_date": "2026-11-30",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 25",
+            "start_date": "2026-12-14",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 26",
+            "start_date": "2027-01-04",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 27",
+            "start_date": "2027-01-18",
+            "duration": 14
+          },
+          {
+            "title": "Sprint 28",
+            "start_date": "2027-02-01",
+            "duration": 14
+          }
+        ]
+      },
+      {
+        "name": "Area",
+        "type": "SINGLE_SELECT",
+        "options": [
+          {
+            "name": "Menu"
+          },
+          {
+            "name": "Cart"
+          },
+          {
+            "name": "Loyalty"
+          },
+          {
+            "name": "Promotions"
+          },
+          {
+            "name": "Payments"
+          },
+          {
+            "name": "Platform"
+          }
+        ]
+      },
+      {
+        "name": "Points",
+        "type": "NUMBER"
+      },
+      {
+        "name": "Notes",
+        "type": "TEXT"
+      },
+      {
+        "name": "Review by",
+        "type": "DATE"
+      },
+      {
+        "name": "Effort",
+        "type": "SINGLE_SELECT",
+        "options": []
+      },
+      {
+        "name": "Priority",
+        "type": "SINGLE_SELECT",
+        "options": []
+      },
+      {
+        "name": "Start date",
+        "type": "DATE"
+      },
+      {
+        "name": "Target date",
+        "type": "DATE"
+      }
+    ],
+    "workflows": [
+      {
+        "number": 1,
+        "name": "Item closed",
+        "enabled": false
+      },
+      {
+        "number": 2,
+        "name": "Pull request merged",
+        "enabled": false
+      },
+      {
+        "number": 3,
+        "name": "Auto-close issue",
+        "enabled": false
+      },
+      {
+        "number": 4,
+        "name": "Auto-add sub-issues to project",
+        "enabled": true
+      },
+      {
+        "number": 5,
+        "name": "Pull request linked to issue",
+        "enabled": false
+      },
+      {
+        "number": 6,
+        "name": "Item added to project",
+        "enabled": false
+      }
+    ],
+    "status_updates": [
+      {
+        "status": "ON_TRACK",
+        "body": "## Status: on track ✅\n\n**Highlights this week**\n- v0.1 shipped last month and all 8 issues are closed\n- Loyalty points are in review in #35\n- Promo codes started as a draft PR (#36)\n\n**Risks**\n- The refund bug (#13) is *Urgent* and is being worked on today\n- Holiday break between Sprint 25 and Sprint 26\n\n> [!TIP]\n> Status updates show up in the project header and in the project list, so stakeholders do not have to open the board.\n",
+        "start_date": "2026-12-07",
+        "target_date": "2027-01-31"
+      },
+      {
+        "status": "AT_RISK",
+        "body": "## Status: at risk ⚠️\n\nTwo customers saw their loyalty balance go **up** after a refund (#13). The fix is understood, but it must land before we build redemption (#11).\n\n**Next steps**\n- [ ] Make the ledger idempotent (#13)\n- [ ] Finish the rewards catalog (#10)\n",
+        "start_date": "2026-12-07",
+        "target_date": "2027-01-31"
+      }
+    ],
+    "views": [
+      {
+        "number": 1,
+        "name": "🗂️ All items",
+        "layout": "TABLE_LAYOUT",
+        "filter": ""
+      },
+      {
+        "number": 2,
+        "name": "📥 Triage",
+        "layout": "TABLE_LAYOUT",
+        "filter": "status:Triage"
+      },
+      {
+        "number": 3,
+        "name": "📋 Backlog",
+        "layout": "TABLE_LAYOUT",
+        "filter": "is:issue -status:Done,Triage"
+      },
+      {
+        "number": 4,
+        "name": "🏃 Sprint board",
+        "layout": "BOARD_LAYOUT",
+        "filter": "sprint:@current"
+      },
+      {
+        "number": 5,
+        "name": "🗺️ Roadmap",
+        "layout": "ROADMAP_LAYOUT",
+        "filter": "is:issue"
+      },
+      {
+        "number": 6,
+        "name": "🌳 Hierarchy",
+        "layout": "TABLE_LAYOUT",
+        "filter": "is:issue"
+      },
+      {
+        "number": 7,
+        "name": "🐛 Bugs",
+        "layout": "TABLE_LAYOUT",
+        "filter": "type:Bug"
+      },
+      {
+        "number": 8,
+        "name": "🚧 Blocked",
+        "layout": "TABLE_LAYOUT",
+        "filter": "label:blocked"
+      },
+      {
+        "number": 9,
+        "name": "🔀 Pull requests",
+        "layout": "TABLE_LAYOUT",
+        "filter": "is:pr"
+      },
+      {
+        "number": 10,
+        "name": "👤 My items",
+        "layout": "TABLE_LAYOUT",
+        "filter": "assignee:@me -status:Done"
+      },
+      {
+        "number": 11,
+        "name": "📊 By sprint",
+        "layout": "TABLE_LAYOUT",
+        "filter": "is:issue,pr"
+      }
+    ],
+    "items": [
+      {
+        "kind": "draft",
+        "fields": {
+          "Area": "Platform",
+          "Notes": "Needs an owner before Friday",
+          "Points": 1.0,
+          "Review by": "2026-12-18",
+          "Sprint": "Sprint 25",
+          "Status": "Ready"
+        },
+        "title": "Plan holiday-break on-call coverage",
+        "body": "Who is on call between Sprint 25 and Sprint 26?"
+      },
+      {
+        "kind": "draft",
+        "fields": {
+          "Area": "Payments",
+          "Points": 3.0,
+          "Status": "Backlog"
+        },
+        "title": "Spike: Evaluate Stripe vs Adyen for wallet payments",
+        "body": "Compare fees, SDK quality and Apple Pay / Google Pay support. **Draft issue**: lives only in the project until it's converted to a real issue."
+      },
+      {
+        "kind": "draft",
+        "fields": {
+          "Area": "Platform",
+          "Points": 2.0,
+          "Status": "Backlog"
+        },
+        "title": "Write launch blog post",
+        "body": "Draft the announcement for the v1.0 launch."
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Cart",
+          "Sprint": "Sprint 23",
+          "Status": "Done"
+        },
+        "number": 1
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Menu",
+          "Points": 3.0,
+          "Sprint": "Sprint 22",
+          "Status": "Done"
+        },
+        "number": 2
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Cart",
+          "Points": 5.0,
+          "Sprint": "Sprint 22",
+          "Status": "Done"
+        },
+        "number": 3
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 2.0,
+          "Sprint": "Sprint 22",
+          "Status": "Done"
+        },
+        "number": 4
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Cart",
+          "Points": 1.0,
+          "Sprint": "Sprint 23",
+          "Status": "Done"
+        },
+        "number": 5
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 1.0,
+          "Sprint": "Sprint 23",
+          "Status": "Done"
+        },
+        "number": 6
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Status": "In progress"
+        },
+        "number": 7
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 5.0,
+          "Sprint": "Sprint 25",
+          "Status": "In review"
+        },
+        "number": 8
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 3.0,
+          "Sprint": "Sprint 24",
+          "Status": "Done"
+        },
+        "number": 9
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 8.0,
+          "Sprint": "Sprint 25",
+          "Status": "In progress"
+        },
+        "number": 10
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 5.0,
+          "Sprint": "Sprint 26",
+          "Status": "Backlog"
+        },
+        "number": 11
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 3.0,
+          "Sprint": "Sprint 27",
+          "Status": "Ready"
+        },
+        "number": 12
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Loyalty",
+          "Points": 3.0,
+          "Sprint": "Sprint 25",
+          "Status": "In progress"
+        },
+        "number": 13
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Promotions",
+          "Status": "In progress"
+        },
+        "number": 14
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Promotions",
+          "Points": 5.0,
+          "Sprint": "Sprint 25",
+          "Status": "In progress"
+        },
+        "number": 15
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Promotions",
+          "Points": 5.0,
+          "Sprint": "Sprint 27",
+          "Status": "Backlog"
+        },
+        "number": 16
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Promotions",
+          "Points": 2.0,
+          "Sprint": "Sprint 26",
+          "Status": "Ready"
+        },
+        "number": 17
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Status": "Backlog"
+        },
+        "number": 18
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 5.0,
+          "Sprint": "Sprint 28",
+          "Status": "Backlog"
+        },
+        "number": 19
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Payments",
+          "Points": 13.0,
+          "Status": "Backlog"
+        },
+        "number": 20
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 8.0,
+          "Sprint": "Sprint 28",
+          "Status": "Backlog"
+        },
+        "number": 21
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 3.0,
+          "Sprint": "Sprint 28",
+          "Status": "Backlog"
+        },
+        "number": 22
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 3.0,
+          "Sprint": "Sprint 28",
+          "Status": "Backlog"
+        },
+        "number": 23
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 5.0,
+          "Status": "Backlog"
+        },
+        "number": 24
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 2.0,
+          "Status": "Backlog"
+        },
+        "number": 25
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Cart",
+          "Status": "Triage"
+        },
+        "number": 26
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Menu",
+          "Status": "Triage"
+        },
+        "number": 27
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Menu",
+          "Points": 1.0,
+          "Sprint": "Sprint 26",
+          "Status": "Ready"
+        },
+        "number": 28
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Status": "Triage"
+        },
+        "number": 29
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Cart",
+          "Sprint": "Sprint 24",
+          "Status": "Done"
+        },
+        "number": 30
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Status": "Done"
+        },
+        "number": 31
+      },
+      {
+        "kind": "issue",
+        "fields": {
+          "Area": "Platform",
+          "Points": 5.0,
+          "Status": "Backlog"
+        },
+        "number": 32
+      },
+      {
+        "kind": "pr",
+        "fields": {
+          "Area": "Cart",
+          "Sprint": "Sprint 22",
+          "Status": "Done"
+        },
+        "number": 33
+      },
+      {
+        "kind": "pr",
+        "fields": {
+          "Area": "Cart",
+          "Sprint": "Sprint 23",
+          "Status": "Done"
+        },
+        "number": 34
+      },
+      {
+        "kind": "pr",
+        "fields": {
+          "Area": "Loyalty",
+          "Sprint": "Sprint 25",
+          "Status": "In review"
+        },
+        "number": 35,
+        "payoff": true
+      },
+      {
+        "kind": "pr",
+        "fields": {
+          "Area": "Promotions",
+          "Sprint": "Sprint 25",
+          "Status": "In progress"
+        },
+        "number": 36
+      }
+    ]
+  }
+}
