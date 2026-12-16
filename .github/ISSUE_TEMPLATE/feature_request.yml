@@ -1,0 +1,36 @@
+name: ✨ Feature request
+description: Suggest an idea or improvement for Brewline
+title: "Feature: "
+type: Feature
+labels: ["enhancement", "needs-triage"]
+projects: ["speakmin-test-organization/4"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: "As a customer, I want to…"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist that tells us when this is done.
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How important is this to you?
+      options:
+        - Nice to have
+        - Important
+        - Blocking my team

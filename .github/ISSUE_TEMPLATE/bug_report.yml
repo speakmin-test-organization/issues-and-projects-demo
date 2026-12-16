@@ -1,0 +1,63 @@
+name: 🐛 Bug report
+description: Something in Brewline isn't working the way it should
+title: "Bug: "
+type: Bug
+labels: ["bug", "needs-triage"]
+projects: ["speakmin-test-organization/4"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Issue forms give us **structured, consistent** reports.
+        Search [existing issues](https://github.com/speakmin-test-organization/issues-and-projects-demo/issues?q=is%3Aissue+type%3ABug) first to avoid duplicates.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Brewline is affected?
+      options:
+        - Menu
+        - Cart & checkout
+        - Loyalty & rewards
+        - Promotions
+        - Payments
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Also tell us what you expected to happen.
+      placeholder: "When I check out with two drinks, the total is off by a cent…"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. 
+        2. 
+        3. 
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Brewline version
+      placeholder: "0.1.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Pasted logs are automatically formatted as code.
+      render: shell
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched for duplicate issues
+          required: true
+        - label: I can reproduce this on the latest `main`

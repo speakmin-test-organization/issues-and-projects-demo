@@ -1,0 +1,8 @@
+[project]
+name = "brewline"
+version = "0.1.0"
+description = "A tiny coffee-ordering library used to demo GitHub Issues and Projects"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

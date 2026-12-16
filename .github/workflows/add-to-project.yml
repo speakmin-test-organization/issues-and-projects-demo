@@ -1,0 +1,25 @@
+name: Add to Brewline Roadmap project
+
+# The Actions + API route for Projects. The project's built-in "Auto-add to project"
+# workflow does the same thing with no code; this shows how to go further.
+# Needs a repository secret named PROJECT_TOKEN (a PAT or GitHub App token with
+# `project` scope). Without it, the job is skipped.
+on:
+  issues:
+    types: [opened, labeled]
+  pull_request:
+    types: [opened]
+
+jobs:
+  add-to-project:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.PROJECT_TOKEN != '' }}
+    steps:
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/add-to-project@v1.0.2
+        with:
+          project-url: https://github.com/orgs/speakmin-test-organization/projects/4
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+      - if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::Add a PROJECT_TOKEN secret to enable this workflow."

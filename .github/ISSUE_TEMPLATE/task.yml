@@ -1,0 +1,25 @@
+name: 🧱 Task
+description: A specific piece of engineering work
+title: "Task: "
+type: Task
+labels: ["needs-triage"]
+projects: ["speakmin-test-organization/4"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What needs to be done?
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Checklist
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: input
+    id: parent
+    attributes:
+      label: Parent epic or issue
+      description: Link the parent so we can add this as a sub-issue (for example, #7).

@@ -1,0 +1,27 @@
+name: 🏔️ Epic
+description: A large initiative that will be broken into sub-issues
+title: "Epic: "
+type: Feature
+labels: ["epic"]
+projects: ["speakmin-test-organization/4"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What outcome does this epic deliver, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: In scope, out of scope, and known risks.
+  - type: textarea
+    id: breakdown
+    attributes:
+      label: Initial breakdown
+      description: "Rough list of work. Convert each line to a **sub-issue** after filing."
+      value: |
+        - [ ] 
+        - [ ] 

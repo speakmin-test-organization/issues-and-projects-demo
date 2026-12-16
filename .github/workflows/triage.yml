@@ -1,0 +1,35 @@
+name: Triage new issues
+
+# Demonstrates automating Issues with Actions + the built-in GITHUB_TOKEN.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const text = `${issue.title}\n${issue.body ?? ""}`.toLowerCase();
+            const areas = {
+              "area: menu": ["menu", "price", "sku"],
+              "area: cart": ["cart", "checkout", "total", "tax"],
+              "area: loyalty": ["loyalty", "points", "reward"],
+              "area: payments": ["payment", "apple pay", "google pay"],
+            };
+            const labels = new Set(issue.labels.map((l) => l.name));
+            if (labels.size === 0) labels.add("needs-triage");
+            for (const [label, words] of Object.entries(areas)) {
+              if (words.some((w) => text.includes(w))) labels.add(label);
+            }
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: issue.number,
+              labels: [...labels],
+            });
