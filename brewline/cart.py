@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Dict
 
 from .menu import find_item
 
-TAX_RATE = 0.0825
+TAX_RATE = Decimal("0.0825")
 
 
 @dataclass
@@ -34,7 +35,8 @@ class Cart:
         return sum(find_item(sku).price_cents * qty for sku, qty in self.lines.items())
 
     def tax_cents(self) -> int:
-        return int(self.subtotal_cents() * TAX_RATE)
+        tax = Decimal(self.subtotal_cents()) * TAX_RATE
+        return int(tax.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
     def total_cents(self) -> int:
         return self.subtotal_cents() + self.tax_cents()
