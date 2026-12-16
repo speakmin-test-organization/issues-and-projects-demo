@@ -22,6 +22,14 @@ def test_add_unknown_sku_raises():
         Cart().add("NOPE")
 
 
+def test_tax_rounds_to_the_nearest_cent():
+    cart = Cart()
+    cart.add("ESP")  # $2.75
+    cart.add("LAT")  # $4.50 -> subtotal $7.25, tax 59.8125c
+    assert cart.tax_cents() == 60
+    assert cart.total_cents() == 785
+
+
 def test_subtotal_and_total_include_tax():
     cart = Cart()
     cart.add("LAT", 2)  # 2 x $4.50
